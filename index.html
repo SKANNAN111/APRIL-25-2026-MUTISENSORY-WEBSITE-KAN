@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMAGINE!!! Pediatric Multisensory Nutrition Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+    --green-mid: #639922;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --bg: #fffdf8;
+    --white: #fff;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,253,248,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--green-light);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: var(--green);
+    letter-spacing: 1px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green);
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+  .nav-cta:hover { background: var(--green-mid) !important; color: #fff !important; }
+  .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, #f0fae6 0%, #fffdf8 50%, #fff8ee 100%);
+    padding-top: 64px;
+  }
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .circle {
+    position: absolute; border-radius: 50%; opacity: 0.15;
+  }
+  .c1 { width: 600px; height: 600px; background: var(--green-mid); top: -200px; right: -200px; }
+  .c2 { width: 400px; height: 400px; background: var(--amber-mid); bottom: -150px; left: -100px; }
+  .c3 { width: 200px; height: 200px; background: var(--teal-mid); top: 40%; left: 10%; }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(4rem, 12vw, 8rem);
+    line-height: 1;
+    color: var(--green);
+    margin-bottom: 0.5rem;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  .hero-title .exclaim { color: var(--amber); }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-1deg) scale(1); }
+    25% { transform: rotate(1.5deg) scale(1.01); }
+    50% { transform: rotate(-0.5deg) scale(0.99); }
+    75% { transform: rotate(1deg) scale(1.01); }
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 2rem;
+  }
+  .hero-subtitle em { color: var(--teal); font-style: normal; font-weight: 800; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(59,109,17,0.25);
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--green);
+    padding: 13px 32px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 2px solid var(--green);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--green-light); }
+
+  /* FOOD CHARACTERS */
+  .food-characters {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    display: flex; justify-content: space-around; align-items: flex-end;
+    pointer-events: none; padding: 0 5%;
+  }
+  .food-char {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+  .food-char:nth-child(1) { animation-delay: 0s; }
+  .food-char:nth-child(2) { animation-delay: 0.3s; }
+  .food-char:nth-child(3) { animation-delay: 0.6s; }
+  .food-char:nth-child(4) { animation-delay: 0.9s; }
+  .food-char:nth-child(5) { animation-delay: 1.2s; }
+  .food-char:nth-child(6) { animation-delay: 0.45s; }
+  .food-char:nth-child(7) { animation-delay: 0.75s; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-subtext {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 680px;
+    margin-bottom: 3rem;
+  }
+
+  /* MISSION */
+  #mission { background: var(--white); }
+  .mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .mission-text .section-tag { color: var(--green); }
+  .mission-text .section-heading { color: var(--text); }
+  .mission-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1.05rem; }
+  .mission-text p strong { color: var(--green); }
+  .mission-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .pillar {
+    background: var(--green-light);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+  }
+  .pillar-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .pillar h4 { font-size: 0.95rem; font-weight: 800; color: var(--green); margin-bottom: 0.25rem; }
+  .pillar p { font-size: 0.85rem; color: #3B6D11; line-height: 1.5; }
+  .mission-visual {
+    background: linear-gradient(135deg, var(--green-light), var(--teal-light));
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-visual-emoji {
+    font-size: 6rem;
+    display: block;
+    animation: spin-slow 8s linear infinite;
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .mission-visual-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--green);
+    margin-top: 1rem;
+  }
+  .mission-stats {
+    display: flex; gap: 1.5rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--green); }
+  .stat-label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+
+  /* PROGRAMS */
+  #programs { background: var(--bg); }
+  .programs-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 2px solid var(--green);
+    background: transparent;
+    color: var(--green);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--green);
+    color: #fff;
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .program-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .program-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1.5px solid var(--green-light);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+  }
+  .program-card:hover { transform: translateY(-4px); }
+  .program-card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .program-card h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; color: var(--green); margin-bottom: 0.5rem; }
+  .program-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+  .program-card .tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: 1rem;
+  }
+  .program-highlight {
+    background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .program-highlight h3 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #fff; margin-bottom: 0.75rem; }
+  .program-highlight p { color: rgba(255,255,255,0.88); font-size: 1.05rem; max-width: 700px; }
+  .program-features { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .feature-pill {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
+  /* RESEARCH */
+  #research { background: var(--white); }
+  #research .section-tag { color: var(--amber); }
+  #research .section-heading { color: var(--text); }
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .research-card {
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    border: 1.5px solid #e5e0d5;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .research-card:hover { box-shadow: var(--shadow); }
+  .research-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--amber);
+  }
+  .research-journal {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--amber);
+    margin-bottom: 0.5rem;
+  }
+  .research-card h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 0.75rem; line-height: 1.4; }
+  .research-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .research-card a {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .research-card a:hover { text-decoration: underline; }
+  .media-box {
+    background: linear-gradient(135deg, var(--amber-light), #fffdf8);
+    border-radius: var(--radius);
+    padding: 2rem;
+    border: 1.5px solid #f0d8a8;
+    display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;
+  }
+  .media-icon { font-size: 3.5rem; flex-shrink: 0; }
+  .media-text h3 { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--amber); margin-bottom: 0.5rem; }
+  .media-text p { color: var(--text-muted); font-size: 0.95rem; }
+  .media-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-top: 0.75rem;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: linear-gradient(160deg, #f0fae6, #fffdf8 60%, #fff8ee); }
+  #testimonials .section-tag { color: var(--teal); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .testimonial-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--teal-light);
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem; left: 1.25rem;
+    font-family: 'Lora', serif;
+    font-size: 4rem;
+    color: var(--teal-mid);
+    line-height: 1;
+    opacity: 0.3;
+  }
+  .testimonial-card p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .testimonial-attribution {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* TEACHER TRAINING */
+  #training { background: var(--white); }
+  #training .section-tag { color: var(--coral); }
+  .training-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .training-steps { list-style: none; }
+  .training-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #f0ebe0;
+  }
+  .step-num {
+    min-width: 36px; height: 36px;
+    background: var(--coral-light);
+    color: var(--coral);
+    font-weight: 800;
+    font-size: 0.9rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content h4 { font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
+  .step-content p { font-size: 0.9rem; color: var(--text-muted); }
+  .training-cta-box {
+    background: linear-gradient(135deg, var(--coral) 0%, #e07040 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    color: #fff;
+    position: sticky; top: 80px;
+  }
+  .training-cta-box h3 { font-family: 'Fredoka One', cursive; font-size: 1.8rem; color: #fff; margin-bottom: 1rem; }
+  .training-cta-box p { color: rgba(255,255,255,0.88); margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .btn-white {
+    display: inline-block;
+    background: #fff;
+    color: var(--coral);
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.15s;
+  }
+  .btn-white:hover { transform: scale(1.03); }
+
+  /* FUNDING */
+  #funding { background: var(--bg); }
+  #funding .section-tag { color: var(--green); }
+  .funding-list {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+  }
+  .funder-tag {
+    background: var(--white);
+    border: 1.5px solid var(--green-light);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+
+  /* ABOUT / CONTACT */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-photo {
+    background: linear-gradient(135deg, var(--green-light), var(--teal-light));
+    border-radius: 24px;
+    padding: 3rem;
+    text-align: center;
+  }
+  .about-emoji { font-size: 6rem; display: block; margin-bottom: 1rem; }
+  .placeholder-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+  .about-text .section-tag { color: var(--green); }
+  .about-text h2 { font-family: 'Fredoka One', cursive; font-size: 2.2rem; color: var(--text); margin-bottom: 0.75rem; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1rem; }
+  .contact-strip {
+    background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    margin-top: 4rem;
+  }
+  .contact-strip h3 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: #fff; margin-bottom: 0.75rem; }
+  .contact-strip p { color: rgba(255,255,255,0.88); margin-bottom: 1.5rem; }
+  .contact-strip a {
+    display: inline-block;
+    background: #fff;
+    color: var(--green);
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: transform 0.15s;
+  }
+  .contact-strip a:hover { transform: scale(1.03); }
+
+  /* FOOTER */
+  footer {
+    background: #1a2e0a;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.88rem;
+  }
+  footer strong { color: #fff; }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .mission-grid, .training-grid, .about-grid { grid-template-columns: 1fr; }
+    .training-cta-box { position: static; }
+    .mission-pillars { grid-template-columns: 1fr 1fr; }
+    .food-char { display: none; }
+    .food-char:nth-child(1), .food-char:nth-child(3), .food-char:nth-child(5) { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">IMAGINE<span>!!!</span></a>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#training">Teacher Training</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#about" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger">☰</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">🌱 Pediatric Multisensory Nutrition Education</div>
+    <h1 class="hero-title">IMAGINE<span class="exclaim">!!!</span></h1>
+    <p class="hero-subtitle">
+      Helping children <em>Explore, Engage &amp; Enrich</em> their relationship with food through multisensory learning that lasts a lifetime.
+    </p>
+    <div class="hero-btns">
+      <a href="#programs" class="btn-primary">Explore Our Programs</a>
+      <a href="#research" class="btn-secondary">Our Research</a>
+    </div>
+  </div>
+  <div class="food-characters">
+    <div class="food-char">🥦</div>
+    <div class="food-char">🍎</div>
+    <div class="food-char">🥕</div>
+    <div class="food-char">🌽</div>
+    <div class="food-char">🍓</div>
+    <div class="food-char">🫐</div>
+    <div class="food-char">🥑</div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission-text reveal">
+        <div class="section-tag">Our Mission</div>
+        <h2 class="section-heading">Transforming How Children Experience Food</h2>
+        <p>IMAGINE!!! is a pioneering <strong>pediatric multisensory nutrition education</strong> program designed by Dr. Srimathi Kannan. We believe children learn best when all five senses are engaged — sight, smell, touch, taste, and hearing.</p>
+        <p>From preschool classrooms to middle school labs, our evidence-based curriculum uses sensory exploration, storytelling, and hands-on activities to help children build a lifelong positive relationship with nutritious foods.</p>
+        <div class="mission-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">👃</div>
+            <h4>Sensory Exploration</h4>
+            <p>Engaging all five senses to build curiosity and confidence with new foods.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🔬</div>
+            <h4>Evidence-Based</h4>
+            <p>Grounded in peer-reviewed research published in top nutrition journals.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🌍</div>
+            <h4>Culturally Responsive</h4>
+            <p>Celebrating diverse food traditions and communities across the globe.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📚</div>
+            <h4>Teacher-Centered</h4>
+            <p>Empowering educators with certified training and ready-to-use resources.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mission-visual reveal">
+        <span class="mission-visual-emoji">🌟</span>
+        <div class="mission-visual-text">Where Food Meets Wonder</div>
+        <div class="mission-stats">
+          <div class="stat">
+            <div class="stat-num">PreK–8</div>
+            <div class="stat-label">Grades Served</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Senses Engaged</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">USA &amp; UK</div>
+            <div class="stat-label">Program Reach</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag" style="color: var(--green);">Our Programs</div>
+      <h2 class="section-heading">Learning That Grows With Every Child</h2>
+      <p class="section-subtext">Two tailored program tracks meet children where they are — from preschool wonder to middle school science.</p>
+    </div>
+    <div class="programs-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab('elementary')">🌱 Preschool &amp; Elementary</button>
+      <button class="tab-btn" onclick="switchTab('middle')">🔭 Middle School IMAGINE!!!</button>
+    </div>
+
+    <div id="tab-elementary" class="tab-content active">
+      <div class="program-highlight">
+        <h3>IMAGINE!!! Preschool &amp; Elementary</h3>
+        <p>A circle-time and classroom-based sensory nutrition education intervention that introduces young children (Pre-K through 5th grade) to exotic, locally available fruits and vegetables. Children become "Food Detectives," exploring unfamiliar foods through all five senses in a safe, playful environment.</p>
+        <div class="program-features">
+          <div class="feature-pill">🎨 Hands-on activities</div>
+          <div class="feature-pill">📖 Story-based learning</div>
+          <div class="feature-pill">🍅 Real food tasting</div>
+          <div class="feature-pill">🌈 Color &amp; texture exploration</div>
+          <div class="feature-pill">👨‍👩‍👧 Family take-home kits</div>
+        </div>
+      </div>
+      <div class="program-card-grid">
+        <div class="program-card">
+          <div class="program-card-icon">🔍</div>
+          <h3>Sensory Sleuths</h3>
+          <p>Children become detectives, examining exotic fruits and vegetables using sight, smell, touch, sound, and taste — building sensory vocabulary and food confidence.</p>
+          <span class="tag">Pre-K – Grade 2</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">🧪</div>
+          <h3>Food Science Fun</h3>
+          <p>Simple food science experiments bring nutrition concepts to life — from why fruits change color to what makes vegetables crunchy or soft.</p>
+          <span class="tag">Grades 3–5</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">🌾</div>
+          <h3>Farm-to-Table Stories</h3>
+          <p>Storytelling and cultural narratives connect children to the origins of their food, celebrating diverse food traditions from communities worldwide.</p>
+          <span class="tag">All Ages</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">🎯</div>
+          <h3>Movement &amp; Nutrition</h3>
+          <p>Integrating physical activity with food education — movement games, dance, and active learning that link healthy eating with active living.</p>
+          <span class="tag">Pre-K – Grade 5</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-middle" class="tab-content">
+      <div class="program-highlight" style="background: linear-gradient(135deg, var(--teal) 0%, #0a4f3a 100%);">
+        <h3>Middle School IMAGINE!!!</h3>
+        <p>A more advanced, inquiry-based nutrition education program for middle schoolers (Grades 6–8) that combines real science with peer-led learning. Students explore food systems, nutrition science, and personal health through experiments, debates, and community food projects.</p>
+        <div class="program-features">
+          <div class="feature-pill">🔬 Lab-based experiments</div>
+          <div class="feature-pill">📊 Data collection</div>
+          <div class="feature-pill">🗣️ Peer facilitation</div>
+          <div class="feature-pill">🌍 Food systems thinking</div>
+          <div class="feature-pill">💡 Student-led projects</div>
+        </div>
+      </div>
+      <div class="program-card-grid">
+        <div class="program-card">
+          <div class="program-card-icon">🔭</div>
+          <h3>Under the Microscope</h3>
+          <p>Students examine nutrient composition, food processing, and health impacts through a scientific lens — developing critical thinking skills about food choices.</p>
+          <span class="tag" style="background: var(--teal-light); color: var(--teal);">Grades 6–8</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">🌐</div>
+          <h3>Global Food Systems</h3>
+          <p>Exploring how food travels from farm to table, the environmental impact of food choices, and the role of equity and access in nutrition.</p>
+          <span class="tag" style="background: var(--teal-light); color: var(--teal);">Grades 7–8</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">🤝</div>
+          <h3>Peer Health Champions</h3>
+          <p>Students become certified peer health educators, leading lessons for younger classmates and creating community awareness campaigns.</p>
+          <span class="tag" style="background: var(--teal-light); color: var(--teal);">Grade 8</span>
+        </div>
+        <div class="program-card">
+          <div class="program-card-icon">📱</div>
+          <h3>Digital Food Diary</h3>
+          <p>Technology-integrated journaling and analysis tools help students track eating patterns and reflect on the science behind nutrition labels and food marketing.</p>
+          <span class="tag" style="background: var(--teal-light); color: var(--teal);">Grades 6–8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Our Research</div>
+      <h2 class="section-heading">Science That Supports Every Lesson</h2>
+      <p class="section-subtext">IMAGINE!!! is backed by peer-reviewed research in leading nutrition and public health journals, demonstrating real-world impact on children's food attitudes and intake.</p>
+    </div>
+    <div class="research-grid">
+      <div class="research-card reveal">
+        <div class="research-journal">Appetite · 2025</div>
+        <h3>Willingness-to-Taste in UK Children Aged 4–7: Driven by Contextual Facilitation in a Randomized Controlled Trial of Sensory Food Education</h3>
+        <p>A randomized controlled trial examining how contextual facilitation — not just direct intervention — drives children's willingness to try new foods in a sensory education setting.</p>
+        <a href="https://ssrn.com/abstract=4923806" target="_blank">Read Publication →</a>
+      </div>
+      <div class="research-card reveal">
+        <div class="research-journal">Trials · 2022</div>
+        <h3>Study Protocol: Evaluation of the 'Flavour School' Sensory Food Education Programme — A Cluster-Randomised Controlled Trial in UK Primary School Children</h3>
+        <p>Evaluating the impact of a structured sensory nutrition program on confidence and curiosity in tasting vegetables and fruit among children aged 4–7 years.</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/36002844/" target="_blank">Read Publication →</a>
+      </div>
+      <div class="research-card reveal">
+        <div class="research-journal">Current Developments in Nutrition (FASEB)</div>
+        <h3>Massachusetts Farm Fresh (MAFF): A Head Start Multisensory Nutrition Education Intervention Promoting Regional Vegetable Diversity</h3>
+        <p>Assessment of a novel multisensory classroom intervention exposing multiethnic preschool children to a diverse selection of vegetables grown in New England.</p>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6265812/" target="_blank">Read Publication →</a>
+      </div>
+      <div class="research-card reveal">
+        <div class="research-journal">Nature Research / Design &amp; Methods</div>
+        <h3>Real-Time Technology Video-Coding Tools for Programming Multisensory Interventions Incorporating Exotic Local Fruits and Vegetables in Early Childhood</h3>
+        <p>Introducing innovative technology-based tools for assessing and coding multisensory interventions, with implications for pediatric obesity prevention research.</p>
+        <a href="https://www.researchgate.net/profile/Srimathi-Kannan-4" target="_blank">Read Publication →</a>
+      </div>
+    </div>
+
+    <!-- BBC Feature -->
+    <div class="media-box reveal">
+      <div class="media-icon">📻</div>
+      <div class="media-text">
+        <h3>Featured on BBC World Service</h3>
+        <p>The IMAGINE!!! program and Dr. Srimathi Kannan's innovative approach to sensory-based nutrition education for children was highlighted by BBC World Service, reaching a global audience of millions. The feature explored how playful, multisensory food education is changing the way children relate to healthy eating.</p>
+        <div class="media-badge">🌍 Global Media Coverage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">What Teachers Say</div>
+      <h2 class="section-heading">Voices From the Classroom</h2>
+      <p class="section-subtext">Teachers who have completed IMAGINE!!! training share their experiences bringing sensory nutrition education to life.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <p>The children were absolutely fascinated when we introduced the purple dragon fruit. Kids who had previously refused anything green were suddenly reaching out to smell and touch — and many even tasted it. IMAGINE!!! gave me the tools to make this happen naturally.</p>
+        <div class="testimonial-attribution">— Elementary Teacher, Southern Illinois</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>I've been teaching nutrition concepts for years but nothing reached my students like the sensory exploration activities. The moment they started describing textures and smells, I knew something different was happening. The program truly meets children where they are.</p>
+        <div class="testimonial-attribution">— Head Start Teacher, Massachusetts</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>IMAGINE!!! helped me understand that children don't need to be pushed to eat healthy foods — they need the opportunity to explore them on their own terms. The training was thorough and the materials are genuinely ready to use in class.</p>
+        <div class="testimonial-attribution">— Preschool Teacher, Texas</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>The parents noticed a difference immediately. Children were coming home asking to try new vegetables — ones they had explored in class. One parent told me her daughter had requested beets for dinner. That had never happened before.</p>
+        <div class="testimonial-attribution">— Grade 2 Teacher, Michigan</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>What I love most is that this program is backed by real science, but it never feels like a science lesson to the kids. It feels like play. The Texture Telescope activities especially captivated my students from the very first session.</p>
+        <div class="testimonial-attribution">— Kindergarten Teacher, UK</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p>As a middle school teacher, I was skeptical — would older kids engage? But the IMAGINE!!! curriculum was sophisticated enough to challenge them while remaining genuinely fun. The peer health champion component was a highlight of the entire year.</p>
+        <div class="testimonial-attribution">— Grade 7 Science Teacher, Texas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER TRAINING -->
+<section id="training">
+  <div class="container">
+    <div class="training-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-tag">Teacher Training &amp; Certification</div>
+          <h2 class="section-heading">Become a Certified IMAGINE!!! Educator</h2>
+          <p class="section-subtext">Our comprehensive training program equips teachers and nutrition educators with everything they need to confidently deliver IMAGINE!!! in any classroom setting.</p>
+        </div>
+        <ul class="training-steps">
+          <li class="training-step reveal">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Foundational Workshop</h4>
+              <p>An intensive introduction to sensory nutrition education theory, the IMAGINE!!! framework, and the science behind multisensory learning for children.</p>
+            </div>
+          </li>
+          <li class="training-step reveal">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Curriculum Deep Dive</h4>
+              <p>Hands-on exploration of all lesson plans, sensory activity kits, and assessment tools. Participants experience the curriculum as students would.</p>
+            </div>
+          </li>
+          <li class="training-step reveal">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Classroom Practice &amp; Observation</h4>
+              <p>Supervised practice sessions with real children, followed by structured observation and feedback from certified IMAGINE!!! trainers.</p>
+            </div>
+          </li>
+          <li class="training-step reveal">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Certification &amp; Ongoing Support</h4>
+              <p>Upon completion, educators receive official IMAGINE!!! Certification and access to our ongoing community of practice and updated lesson resources.</p>
+            </div>
+          </li>
+          <li class="training-step reveal">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Parent Engagement Training</h4>
+              <p>Learn strategies to extend IMAGINE!!! learning into the home environment, with family workshop facilitation guides and take-home activity kits.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="training-cta-box reveal">
+          <h3>Ready to Join the IMAGINE!!! Community?</h3>
+          <p>Whether you're an individual teacher, a school administrator, or a district nutrition coordinator — we have a training pathway for you. Programs are available in-person and online.</p>
+          <p style="margin-bottom: 0.5rem;"><strong style="color: #fff;">Parent testimonials and lesson plan PDFs</strong> coming soon!</p>
+          <br>
+          <a href="mailto:srimathik@gmail.com" class="btn-white">Contact Us to Enroll</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDING -->
+<section id="funding">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">Funding &amp; Partnerships</div>
+      <h2 class="section-heading">Supported By</h2>
+      <p class="section-subtext">IMAGINE!!! has been made possible through the generous support of the following organizations and institutions.</p>
+    </div>
+    <div class="funding-list reveal">
+      <div class="funder-tag">🏛️ University of Michigan, Michigan Medicine</div>
+      <div class="funder-tag">🌾 USDA</div>
+      <div class="funder-tag">🧬 NIH / National Institute of General Medical Sciences</div>
+      <div class="funder-tag">🎓 University of Texas, Austin</div>
+      <div class="funder-tag">🌍 University of Leeds (UK)</div>
+      <div class="funder-tag">📚 Southern Illinois University, Carbondale</div>
+      <div class="funder-tag">🏥 Icahn School of Medicine at Mount Sinai</div>
+      <div class="funder-tag">🍎 ECHO (Environmental Influences on Child Health Outcomes)</div>
+      <div class="funder-tag">🤝 Head Start Programs (MA, IL, TX)</div>
+      <div class="funder-tag">🌱 Community Action Agency Partners</div>
+      <div class="funder-tag">📡 Food FEASTS! Sensory Nutrition Education Research &amp; Training International</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <span class="about-emoji">👩‍🔬</span>
+        <div style="font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--green);">Dr. Srimathi Kannan</div>
+        <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.25rem;">Founder &amp; Director, IMAGINE!!!</div>
+        <div class="placeholder-note">Photo to be added by client</div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-tag">About</div>
+        <h2>Dr. Srimathi Kannan</h2>
+        <p>Dr. Srimathi Kannan is the Founder and Director of IMAGINE!!! and Food FEASTS! Sensory Nutrition Education Research and Training International. She holds a PhD in Nutrition Science from the University of Tennessee, Knoxville, with dual cognates in Child Development and Educational Psychology.</p>
+        <p>Dr. Kannan has held faculty and research positions at the University of Michigan Medical School (Michigan Medicine), University of Texas at Austin, University of Massachusetts Amherst, and Southern Illinois University.</p>
+        <p>Her work has been published in leading journals including <em>Appetite</em>, <em>Trials</em>, and <em>Current Developments in Nutrition</em>, and featured by BBC World Service.</p>
+        <p style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">Full bio to be updated by Dr. Kannan</p>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="contact-strip reveal">
+      <h3>To Learn More About IMAGINE!!!</h3>
+      <p>Interested in bringing sensory nutrition education to your school, district, or community? We'd love to hear from you.</p>
+      <a href="mailto:srimathik@gmail.com">Email Dr. Srimathi Kannan</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>IMAGINE!!!</strong> — Pediatric Multisensory Nutrition Education · Explore, Engage &amp; Enrich!<br>
+  <span style="opacity:0.6; font-size: 0.8rem;">Program by Dr. Srimathi Kannan · Food FEASTS! Sensory Nutrition Education Research &amp; Training International</span>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// Mobile menu (basic)
+document.querySelector('.hamburger').addEventListener('click', () => {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '64px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = '#fffdf8';
+    links.style.padding = '1.5rem 2rem';
+    links.style.borderBottom = '1.5px solid #d5e8be';
+    links.style.zIndex = '99';
+  }
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelector('.nav-links').style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
